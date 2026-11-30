@@ -425,6 +425,9 @@ classes, and added `try_peek` to `basic_channel`.
    would then ignore the available connection and wait until another one became
    available. After this change, `async_get_connection` completes successfully in
    this case, even after cancellation has been requested (boost_gh:pr[mysql,536]).
+** Fixed a problem that caused the Boost CMake project to fail when
+   OpenSSL could not be found and `BOOST_ENABLE_COMPATIBILITY_TARGETS` was enabled.
+   Many thanks to https://github.com/husixu1[Sixu Hu] for the PR (boost_gh:pr[mysql,548])!
 
 * boost_phrase:library[OpenMethod,/libs/openmethod/]:
 ** Full support for Windows Dynamic Libraries (DLLs) and POSIX shared objects (DSOs) with `visibility=hidden`.
