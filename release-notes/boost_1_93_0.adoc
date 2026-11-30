@@ -223,6 +223,35 @@ classes, and added `try_peek` to `basic_channel`.
  ** Added missing documentation for Adaptive Histogram Equalization (AHE)
  ** Added documentation for convolution, morphology and thresholding
 
+* boost_phrase:library[Graph,/libs/graph/]:
+** C++14 is deprecated; Boost 1.95 will require C++17 (boost_gh:pr[graph,645]).
+** Reduced the direct Boost dependencies from 41 to 28. Graph no longer depends, directly or transitively,
+on Algorithm, Bimap, Foreach, Math, Multiprecision, NumericConversion, PropertyTree, Serialization, Spirit,
+TTI and Xpressive.
+Code relying on transitive includes may need explicit ones.
+** Visitors passed with `std::ref` keep their state across the copies made by traversal,
+shortest-path and planarity algorithms.
+** Added serialization for `adjacency_matrix` and `compressed_sparse_row_graph` (boost_gh:pr[graph,650]).
+** Breaking changes:
+*** Public traits derive from `std::integral_constant` instead of `mpl::bool_` (boost_gh:pr[graph,530]).
+*** The Spirit GraphViz parser is removed: `BOOST_GRAPH_USE_SPIRIT_PARSER` has no effect (boost_gh:pr[graph,533]).
+*** Removed the deprecated header `edmunds_karp_max_flow.hpp`: include `edmonds_karp_max_flow.hpp` instead (boost_gh:pr[graph,626]).
+*** Removed `use_mpi.hpp`: Parallel BGL support moved to Boost.GraphParallel (boost_gh:pr[graph,583]).
+** Deprecated, removal planned for 1.95:
+*** `labeled_graph.hpp` and named vertices (`internal_vertex_name`) (boost_gh:pr[graph,664]).
+*** The old `maximum_adjacency_search` interfaces: use `boost::graph::maximum_adjacency_search` instead (boost_gh:pr[graph,571], boost_gh:pr[graph,572]).
+*** The old `stoer_wagner_min_cut` interfaces: use `boost::graph::stoer_wagner_min_cut` instead (boost_gh:pr[graph,579]).
+*** The `r_c_shortest_paths` overloads taking the unused `edge_index_map` (boost_gh:pr[graph,538]).
+** Bug fixes:
+*** Restored loading of `adjacency_list` archives written before 1.92 (boost_gh:pr[graph,654]).
+*** Fixed `biconnected_components`, `astar_search`, `vf2_subgraph_iso`, `connected_components`,
+`boykov_kolmogorov_max_flow`, `sequential_vertex_coloring`, `subgraph` and `compressed_sparse_row_graph`.
+
+* boost_phrase:library[GraphParallel,/libs/graph_parallel/]:
+** Distributed support moved from Boost.Graph into this library, including `use_mpi.hpp` (boost_gh:pr[graph_parallel,47]).
+** Fixed out-of-range vector accesses in `strong_components` and `brandes_betweenness_centrality` (boost_gh:pr[graph_parallel,52]).
+** `rmat_graph_generator` uses `std::shared_ptr` (boost_gh:pr[graph_parallel,48]).
+
 * boost_phrase:library[ICL,/libs/icl/]:
 ** Intervals containing numeric limits on domain type endpoints caused overflow in computation
    of `cardinality` and `length` functions. The offending increments have been refactored to 
