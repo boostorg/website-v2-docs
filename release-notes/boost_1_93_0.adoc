@@ -636,7 +636,7 @@ https://www.boost.org/doc/html/container/non_standard_containers.html#container.
 ** `BASE_DIRS` is now used to properly install modules. Many thanks to https://github.com/ClausKlein[Claus Klein] for the PR (boost_gh:pr[type_index,49]).
 
 * boost_phrase:library[URL,/libs/url/]:
-** Fixed `params_ref::set` ignoring the view's `space_as_plus` option, so setting `C++` on an existing key wrote `name=C++`, which read back as `C  ` (boost_gh:pr[url,1012]).
+** Fixed `params_ref::set` ignoring the view's `space_as_plus` option, so setting `{cpp}` on an existing key wrote `name={cpp}`, which read back as `C` followed by two spaces (boost_gh:pr[url,1012]).
 ** Fixed error categories exported from a shared library built as C++20 when the application uses an earlier standard (boost_gh:pr[url,1009]).
 ** Fixed `url_view::compare` hanging on relative paths whose segments all cancel out, e.g. `a/..` (boost_gh:pr[url,1009]).
 ** Fixed `url_view::compare` to agree with `normalize` on a trailing slash after dot segments (`/a/b/..` vs `/a/`) and on the `./` prefix that shields a leading `//` (boost_gh:pr[url,1009]).
