@@ -827,6 +827,22 @@ _This diagram shows the basic process of quantum teleportation, where the unknow
 * *Send and sync* : these are _type traits_ that ensure memory-safety between threads. The _send_ is enabled for a variable if it is safe to transfer ownership of its value to another thread. A _sync_ trait is enabled if it is safe to share a reference to a value with other threads. 
 * *The `safe` context* : operations in the `safe` context are guaranteed not to cause undefined behavior. 
 
+*Sandbagging* :	Deliberately understating performance, capability or progress. "Our application is actually quite fast; we just haven't told the marketing department."
+
+*Sandbox* :	An isolated environment for running code safely. "A place where your bugs can play without damaging production." Though be careful of _Sandbox optimism_.
+
+*Sandboxing* :	Restricting what a program can access or do. "Putting your code in a playground with the scissors taken away."
+
+*Sandcastle architecture* :	A software design that looks magnificent until somebody touches it. "Especially vulnerable to changing requirements and incoming tides." A development methodology in which you bury the difficult problems and hope nobody digs them up.
+
+*Sandstorm debugging* : An imaginary debugging technique in which you throw enough changes at a problem that you can no longer see what's going on.
+
+*Sandtrap programming* : A programming situation where a seemingly simple change traps you in an endless sequence of dependencies and unexpected consequences.
+
+*Sandwich code* : Code squeezed between two layers of abstraction, middleware or framework machinery. "Nobody knows what's in the middle, but everyone depends on it."
+
+*Sand in the gears* : A metaphor for anything that slows down or disrupts a software system: locking contention, unnecessary allocations, cache misses or poorly designed interfaces.
+
 *Self-reflective code* : Psychological: _My program doesn't have bugs. It has unresolved issues discovered through self-reflection._
 
 *SFINAE* or *SFINAED* : _Substitution Failure Is Not An Error_
