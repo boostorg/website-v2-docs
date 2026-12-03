@@ -224,7 +224,7 @@ classes, and added `try_peek` to `basic_channel`.
  ** Added documentation for convolution, morphology and thresholding
 
 * boost_phrase:library[Graph,/libs/graph/]:
-** C++14 is deprecated; Boost 1.95 will require C++17 (boost_gh:pr[graph,645]).
+** pass:[C++14] is deprecated; Boost 1.95 will require pass:[C++17] (boost_gh:pr[graph,645]).
 ** Reduced the direct Boost dependencies from 41 to 28. Graph no longer depends, directly or transitively,
 on Algorithm, Bimap, Foreach, Math, Multiprecision, NumericConversion, PropertyTree, Serialization, Spirit,
 TTI and Xpressive.
