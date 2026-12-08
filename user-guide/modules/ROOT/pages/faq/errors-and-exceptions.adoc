@@ -1,0 +1,310 @@
+////
+Copyright (c) 2024 The C++ Alliance, Inc. (https://cppalliance.org)
+
+Distributed under the Boost Software License, Version 1.0. (See accompanying
+file LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
+
+Official repository: https://github.com/boostorg/website-v2-docs
+////
+= Errors and Exceptions
+:navtitle: Errors and Exceptions
+
+== FAQ
+
+. *Do Boost libraries enforce a consistent philosophy for handling errors and exceptions?*
++
+No. Boost does not impose a single error-handling policy across all its libraries. Different libraries use different strategies, often because the nature of the operation differs. For example, a network connection can fail because a remote server is unavailable; parsing can fail because input is malformed; and accessing a configuration option can fail because the option is missing. Those situations may call for different ways of reporting errors. However, there are five common strategies, summarized in the following table:
++
+[cols="1,2,1",stripes=even,options="header",frame=none]
+|===
+| Strategy	| How failure is reported	| Representative library
+| Error code	| `error_code` output parameter	| boost:asio[], boost:beast[], boost:json[]
+| Exception	| Throws a typed exception	| boost:program_options[]
+| Dual interface	| Offers both error-code and throwing overloads	| boost:filesystem[]
+| Result type	| Returns either a value or an error	| boost:url[], boost:system[]
+| Completion handler	| Passes an error code to an asynchronous callback | boost:asio[], boost:beast[], boost:mysql[] 
+|===
++
+Errors and exceptions may contain an additional diagnostic message, and it is obviously good practice to preserve this information and report it back in some way - an error dialog, log file, or to pass the message up to a higher level in the app for further triage.
+
+. *What might make a decent general-purpose error handler?*
++
+Keep it simple and generic:
++
+[source,cpp]
+----
+
+#include <boost/system/error_code.hpp>
+#include <iostream>
+
+void report_error(
+    const std::string& operation,
+    const boost::system::error_code& ec)
+{
+    std::cerr
+        << "Error during " << operation << '\n'
+        << "  Category: " << ec.category().name() << '\n'
+        << "  Code:     " << ec.value() << '\n'
+        << "  Message:  " << ec.message() << '\n';
+}
+----
+
+. *What does code look like that correctly handles a Boost.Asio error code?*
++
+Using the handler above, consider:
++
+[source,cpp]
+----
+#include <boost/asio.hpp>
+#include <boost/system/error_code.hpp>
+#include <iostream>
+
+namespace asio = boost::asio;
+using tcp = asio::ip::tcp;
+
+void report_error(
+    const std::string& operation,
+    const boost::system::error_code& ec)
+{
+    std::cerr
+        << "Error during " << operation << '\n'
+        << "  Category: " << ec.category().name() << '\n'
+        << "  Code:     " << ec.value() << '\n'
+        << "  Message:  " << ec.message() << '\n';
+}
+
+bool connect_to_server(
+    asio::io_context& context,
+    const std::string& hostname,
+    const std::string& service)
+{
+    tcp::resolver resolver(context);
+    tcp::socket socket(context);
+
+    boost::system::error_code ec;
+
+    // Record the destination
+    const std::string destination = hostname + ":" + service;
+
+    // Resolve the hostname.
+    auto endpoints = resolver.resolve(hostname, service, ec);
+
+    if (ec)
+    {
+        report_error(
+            "resolving " + destination, ec);
+        return false;
+    }
+
+    // Attempt to connect to one of the resolved endpoints.
+    asio::connect(socket, endpoints, ec);
+
+    if (ec)
+    {
+        report_error(
+            "connecting to " + destination, ec);
+        return false;
+    }
+
+    std::cout << "Connected successfully!\n";
+
+    return true;
+}
+
+int main()
+{
+    // Force an error.....
+    asio::io_context ioc;
+    connect_to_server(ioc, "string one", "string two");
+
+    return 0;
+}
+----
++
+Run this code and you will get a specific error:
++
+[source,text]
+----
+Error during resolving string one:string two
+  Category: system
+  Code:     10109
+  Message:  The specified class was not found
+----
+
+. *Can I see an example of how an exception might be robustly handled?*
++
+Good practice would be a `catch` block for errors, and another for exceptions:
++
+[source,cpp]
+----
+#include <boost/program_options.hpp>
+#include <iostream>
+
+namespace po = boost::program_options;
+
+int main(int argc, char* argv[])
+{
+    try
+    {
+        po::options_description options("Options");
+        options.add_options()
+            ("port", po::value<int>(), "Server port");
+
+        po::variables_map vm;
+        po::store(
+            po::parse_command_line(argc, argv, options), vm);
+        po::notify(vm);
+
+        int port = vm["port"].as<int>();
+        std::cout << "Port: " << port << '\n';
+    }
+    catch (const po::error& e)
+    {
+        std::cerr << "Command-line error: "
+            << e.what() << '\n';
+        return 1;
+    }
+    catch (const std::exception& e)
+    {
+        std::cerr << "Unexpected error: "
+            << e.what() << '\n';
+        return 1;
+    }
+}
+----
+
+. *Can you show an example demonstrating `boost::system::result<T>` and how it relates to C++23's `std::expected`?*
++
+Suppose an application reads a port number from a configuration file. The function should return the port if the input is valid, or an error if it isn't.
++
+Implementing using `boost::system::result<T>`:
++
+[source,cpp]
+----
+#include <boost/system/result.hpp>
+#include <iostream>
+
+namespace sys = boost::system;
+
+// Parse a port number, returning either the port or an error.
+sys::result<unsigned short> parse_port(const std::string& text)
+{
+    if (text.empty())
+        return sys::errc::make_error_code(sys::errc::invalid_argument);
+
+    unsigned int port = 0;
+
+    for (char ch : text)
+    {
+        if (ch < '0' || ch > '9')
+            return sys::errc::make_error_code(sys::errc::invalid_argument);
+
+        port = port * 10 + static_cast<unsigned int>(ch - '0');
+
+        if (port > 65535)
+            return sys::errc::make_error_code(sys::errc::result_out_of_range);
+    }
+
+    return static_cast<unsigned short>(port);
+}
+
+int main()
+{
+    // Force an error.....
+    std::string port_name = "8080XXX";
+
+    auto result = parse_port(port_name);
+
+    if (result)
+    {
+        // The result contains a valid port number.
+        std::cout << "Port: " << *result << '\n';
+    }
+    else
+    {
+        // The result contains an error instead.
+        std::cerr << "Unable to parse port " + port_name + " : "
+            << result.error().message() << '\n';
+        return 1;
+    }
+}
+----
++
+Run this and you should get:
++
+[source,text]
+----
+Unable to parse port 8080XXX : Invalid argument
+----
++
+Compare this with an implementation using pass:[C++23] and `std:error_code`:
++
+[source,cpp]
+----
+#include <expected>
+#include <iostream>
+
+std::expected<unsigned short, std::error_code>
+parse_port(const std::string& text)
+{
+    if (text.empty())
+        return std::unexpected(
+            std::make_error_code(std::errc::invalid_argument));
+
+    unsigned int port = 0;
+
+    for (char ch : text)
+    {
+        if (ch < '0' || ch > '9')
+            return std::unexpected(
+                std::make_error_code(std::errc::invalid_argument));
+
+        port = port * 10 + static_cast<unsigned int>(ch - '0');
+
+        if (port > 65535)
+            return std::unexpected(
+                std::make_error_code(std::errc::result_out_of_range));
+    }
+
+    return static_cast<unsigned short>(port);
+}
+
+int main()
+{
+    // Force an error.....
+    std::string port_name = "8080YYY";
+    auto result = parse_port(port_name);
+
+    if (result.has_value())
+    {
+        std::cout << "Port: " << *result << '\n';
+    }
+    else
+    {
+        std::cerr << "Unable to parse port " + port_name + " : "
+            << result.error().message() << '\n';
+        return 1;
+    }
+}
+----
++
+Run this:
++
+[source,text]
+----
+Unable to parse port 8080YYY : invalid argument
+----
++
+Recommended practice is:
++
+* Use `boost::system::result<T>` when writing Boost-based libraries that need to support pass:[C++11] or later, or when you want to use boost:system[] error reporting facilities.
+* Use `std::expected<T, E>` when your project requires pass:[C++23] and you want to use the standard library's vocabulary type without introducing a Boost dependency for this purpose.
+* Use `boost::system::error_code` or `std::error_code` directly when an operation needs to report an error but doesn't need to return a value.
++
+One conceptual advantage of both result types is that they make failure part of a function's return type. A caller can see that an operation may fail simply by looking at its declaration.
++
+Note:: Make sure you have set your compiler language to pass:[C++23] to run the second example.
+
+== See Also
+
+* xref:faq.adoc[]
