@@ -164,7 +164,7 @@ Cache-friendly versus cache-unfriendly structures:
 *Cache Miss* : Usually refers to the situation where a data element is expected to be in one of the caches - but is not and the next level of cache, or main memory, needs to be referenced.
 
 [[capy]]
-*Capy* : a library project providing buffers, streams, and sources/sinks to support coroutine based programming. It is not a networking library on its own. Refer to <<corosio,Corosio>>.
+*Capy* : A library project providing buffers, streams, and sources/sinks to support coroutine based programming. It is not a networking library on its own. Refer to <<corosio,Corosio>>.
 
 *Cargo-cult Synchronization* :  Adding memory-ordering operations, fences, or atomic instructions because they look like they should make a multithreaded program safer, without understanding what ordering guarantees the program actually requires. The phrase _cargo cult_ comes from imitating the outward appearance of something successful without understanding why it works. Applied to pass:[C++], it describes programmers who sprinkle `memory_order_seq_cst,` memory fences, or `volatile` around their code in the hope of preventing race conditions.
 
@@ -228,7 +228,7 @@ The sister project to Corosio is <<capy,Capy>> - which provides a supporting fra
 
 *CoT* : Chain of Thought - a reasoning technique where an AI “thinks out loud,” useful for debugging or explaining coding decisions.
 
-*CppFront* : a project created by https://github.com/hsutter/cppfront[Herb Sutter], which is a _syntax experiment_ for pass:[C++]. It's designed as a front-end tool to make pass:[C++] more modern and easier to use by offering a simpler syntax that translates into standard pass:[C++] code. Essentially, it's a _transpiler_ for a modernized dialect of pass:[C++].
+*CppFront* : A project created by https://github.com/hsutter/cppfront[Herb Sutter], which is a _syntax experiment_ for pass:[C++]. It's designed as a front-end tool to make pass:[C++] more modern and easier to use by offering a simpler syntax that translates into standard pass:[C++] code. Essentially, it's a _transpiler_ for a modernized dialect of pass:[C++].
 
 *CRC* : Cyclic Redundancy Code - refer to boost:crc[]
 
@@ -260,7 +260,35 @@ The sister project to Corosio is <<capy,Capy>> - which provides a supporting fra
 
 == E
 
-*ELF binary* : refers to a file that follows the Executable and Linkable Format (ELF), which is a common standard file format for executables, object code, shared libraries, and core dumps on Unix-like operating systems such as Linux. ELF supports advanced features like dynamic linking, which is useful for shared libraries. Tools like gdb (the GNU Debugger) can use the debug symbols and information stored in ELF binaries to provide insights during debugging sessions.
+*E_FAIL* :	Generic failure code in Windows COM	
+
+*EBKAC* :	Error Between Keyboard And Chair
+
+*EDEADLK* :	Resource deadlock avoided
+
+*EFAULT* :	Bad address error
+
+*EGO* :	Engineer Generated Outage
+
+*EINTR* :	Interrupted system call
+
+*ELF binary* : Refers to a file that follows the Executable and Linkable Format (ELF), which is a common standard file format for executables, object code, shared libraries, and core dumps on Unix-like operating systems such as Linux. ELF supports advanced features like dynamic linking, which is useful for shared libraries. Tools like gdb (the GNU Debugger) can use the debug symbols and information stored in ELF binaries to provide insights during debugging sessions.
+
+*ENOTRECOVERABLE* :	Mutex state cannot be recovered
+
+*EOD* : End of Debugging (hopefully)
+
+*EOF* :	End Of File
+
+*EOL* :	End Of Life (for software)
+
+*EPIC* :	Exceptionally Painful Implementation Crisis
+
+*ERASE* :	Error Recovery And System Exit
+
+*ETIMEDOUT* :	Connection timed out error	
+
+*EUE* :	End-User Error
 
 *EVP* : 
 
@@ -526,7 +554,7 @@ Many experienced developers prefer explicit captures (`[x, &y]`) over blanket ca
 
 *MOC* : In the context of Qt and pass:[C++], this refers to the Meta-Object Compiler - a tool that processes Qt's extensions to pass:[C++], such as signals and slots (a mechanism for event-driven programming) and other meta-object features (like introspection and dynamic properties). The MOC generates additional pass:[C++] code that enables these features to work seamlessly.
 
-*Molecular Modeling* : the process of simulating the behavior of atoms and molecules. This domain is packed with terms that sound totally ordinary (or even friendly) but mean something extremely technical, counter-intuitive, or unintentionally hilarious once you know the truth:
+*Molecular Modeling* : The process of simulating the behavior of atoms and molecules. This domain is packed with terms that sound totally ordinary (or even friendly) but mean something extremely technical, counter-intuitive, or unintentionally hilarious once you know the truth:
 
 * *Coarse Graining* : Replacing groups of atoms with fake blobs to survive computationally, or "Physics was too expensive so we squinted".
 
@@ -617,7 +645,7 @@ An open-method library is currently in the Boost formal review process.
 *PFR* : A library to perform basic reflection - refer to boost:pfr[]
 
 [[phi-function]]
-*Phi Function* : a construct used in Static Single Assignment (see <<ssa, SSA>>) form to resolve multiple possible values for a variable when control flow converges in a program. It selects a value based on the control flow path taken to reach the convergence point. Phi functions are not visible to developers — they exist in the intermediate representation (IR) of compilers working with low-level code optimizations.
+*Phi Function* : A construct used in Static Single Assignment (see <<ssa, SSA>>) form to resolve multiple possible values for a variable when control flow converges in a program. It selects a value based on the control flow path taken to reach the convergence point. Phi functions are not visible to developers — they exist in the intermediate representation (IR) of compilers working with low-level code optimizations.
 
 *PICNIC* : _Problem In Chair, Not In Computer_
 
@@ -815,7 +843,7 @@ _This diagram shows the basic process of quantum teleportation, where the unknow
 [[safecpp]]
 *Safe pass:[C++]* : There are memory-safe discussions and initiatives going on in the wider pass:[C++] development world, though it seems like it's a tough nut to crack. The https://safecpp.org/P3390R0.html[Safe pass:[C++]] proposal is currently in a state of indefinite hiatus. Key concepts of _memory-safety_, and it's partners _type-safety_ and _thread-safety_, include:
 
-* *Borrowing* : this refers to a feature of an ownership system that allows a variable to grant temporary access to its data without giving up ownership. _Immutable borrowing_ allows others to read but not modify data. Multiple immutable borrows are allowed at the same time. With _mutable borrowing_ others can modify the data, but only one mutable borrow is allowed at any one time (to prevent data races), and the owner cannot modify the value until the borrow ends. Borrowing enforces lifetimes - so borrowed references do not outlive the original data.
+* *Borrowing* : Refers to a feature of an ownership system that allows a variable to grant temporary access to its data without giving up ownership. _Immutable borrowing_ allows others to read but not modify data. Multiple immutable borrows are allowed at the same time. With _mutable borrowing_ others can modify the data, but only one mutable borrow is allowed at any one time (to prevent data races), and the owner cannot modify the value until the borrow ends. Borrowing enforces lifetimes - so borrowed references do not outlive the original data.
 
 [[borrow-checking]]
 * *Borrow Checking* : a kind of compile-time analysis that prevents using a reference after an object has gone out of scope.
@@ -851,12 +879,14 @@ _This diagram shows the basic process of quantum teleportation, where the unknow
 
 *Shadowing* : When a local variable or parameter hides another variable with the same name, where that second variable lives in an outer scope.
 
-*SIGILS* : refers to symbols or characters that precede a variable, literal, or keyword to indicate its type or purpose. For example, in "%hash" the "%" is a sigil. It is occasionally used with a tongue-in-cheek tone because of its mystical connotations, referring to how these symbols can seem "magical" in making the code work! 
+*SIGILS* : Refers to symbols or characters that precede a variable, literal, or keyword to indicate its type or purpose. For example, in "%hash" the "%" is a sigil. It is occasionally used with a tongue-in-cheek tone because of its mystical connotations, referring to how these symbols can seem "magical" in making the code work! 
 
 *SipHash* : A cryptographic hash for short messages (designed in 2012 by Jean-Philippe Aumasson and Daniel J. Bernstein). Specifically a pseudorandom function (PRF) keyed with a secret key to SipHash(k, message) to 64-bit hash.
 It is fast enough for hash table lookups, but unlike MurmurHash/FarmHash, it resists _hash-flooding attacks_.
 
 *Slice* : Extracting a contiguous subsequence of a string, for example "ring" is a slice of "string".
+
+*SMH* : _Shaking my head_
 
 *SMOP* : _Small Matter of Programming_ - sarcastically downplaying complex problems
 
@@ -1042,7 +1072,7 @@ There can be other meanings of this term, includng that it is an abstract, hardw
 
 == Z
 
-*ZALGO* : refers to a form of distorted or "corrupted" text, and while this is more of a meme in the programming community, it comes up when discussing character encoding or text rendering in pass:[C++].
+*ZALGO* : Refers to a form of distorted or "corrupted" text, and while this is more of a meme in the programming community, it comes up when discussing character encoding or text rendering in pass:[C++].
 
 *ZF* : Zero-Fill - zero-filling memory, often done for security reasons or to initialize data in pass:[C++] programs.
 
