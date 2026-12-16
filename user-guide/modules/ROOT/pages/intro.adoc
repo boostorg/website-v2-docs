@@ -48,7 +48,7 @@ Boost libraries are written by one, or a small team, of independent developers. 
 
 == Library Categories
 
-The current Boost libraries are categorized as follows - the count shows the number of current libraries in the category.
+The current Boost libraries (Boost 1.92.0) are categorized as follows - the count shows the number of libraries in the category.
 
 [cols="4,1,10", options="header", grid=none, frame=none, stripes=even]
 |===
@@ -67,13 +67,13 @@ The current Boost libraries are categorized as follows - the count shows the num
 |https://www.boost.org/doc/libs/latest/libs/libraries.htm#IO[Input/Output] | 14 | Features include portable networking, conversions for correct byte-ordering, formatting, streams, JSON, serialization, and URL parsing.
 |https://www.boost.org/doc/libs/latest/libs/libraries.htm#Inter-language[Inter-language support] | 1 | A single library providing a framework for interfacing Python with pass:[C++].
 |https://www.boost.org/doc/libs/latest/libs/libraries.htm#Iterators[Iterators] | 6 | Covers iterations in images, graphs, arithmetic classes, and tokens.
-|https://www.boost.org/doc/libs/latest/libs/libraries.htm#Emulation[Language Features Emulation] | 13 | Covers language features such as reflection, exceptions, semantics, deterministic failure, parameters, scope, types, and `typeof`.
-|https://www.boost.org/doc/libs/latest/libs/libraries.htm#Math[Math and numerics] | 19 | Covers many math issues, such as statistics, types and conversions, geometry, histograms, trigonometry, common factors, Quaternions, n-dimensional arrays, equations, operators, polygons, vectors, matrices, random numbers, ratios, rational numbers, safe integers, and linear algebra.
+|https://www.boost.org/doc/libs/latest/libs/libraries.htm#Emulation[Language Features Emulation] | 14 | Covers language features such as reflection, exceptions, semantics, deterministic failure, parameters, scope, types, and `typeof`.
+|https://www.boost.org/doc/libs/latest/libs/libraries.htm#Math[Math and numerics] | 21 | Covers many math issues, such as statistics, types and conversions, geometry, histograms, trigonometry, common factors, Quaternions, n-dimensional arrays, equations, operators, polygons, vectors, matrices, random numbers, ratios, rational numbers, safe integers, and linear algebra.
 |https://www.boost.org/doc/libs/latest/libs/libraries.htm#Memory[Memory] | 3 | Memory functions including for alignment, allocators, traits, pool management, smart pointers, and non-copyable classes.
 |https://www.boost.org/doc/libs/latest/libs/libraries.htm#Parsing[Parsing] | 4 | Libraries providing a parsing framework, covering grammars, primitives, directives, and other language features.
 |https://www.boost.org/doc/libs/latest/libs/libraries.htm#Patterns[Patterns and Idioms] | 6 | Covers design patterns, empty member optimization, deterministic failure, callbacks, and non-copyable classes.
 |https://www.boost.org/doc/libs/latest/libs/libraries.htm#Preprocessor[Preprocessor Metaprogramming] | 3 | Covers macro parameters, repetition, recursion, and macro data.
-|https://www.boost.org/doc/libs/latest/libs/libraries.htm#Programming[Programming Interfaces] | 6 | Covers object wrappers for deferred calls or callbacks, deterministic failure, parameters, Python bindings, and error reporting.
+|https://www.boost.org/doc/libs/latest/libs/libraries.htm#Programming[Programming Interfaces] | 7 | Covers object wrappers for deferred calls or callbacks, deterministic failure, parameters, Python bindings, and error reporting.
 |https://www.boost.org/doc/libs/latest/libs/libraries.htm#State[State Machines] | 2 | Covers high-performance, and arbitrarily complex finite state machines.
 |https://www.boost.org/doc/libs/latest/libs/libraries.htm#String[String and text processing] | 16 | Covers type conversion, string formatting, streams, localization, regular expressions, parsing, tokens, and string algorithms.
 |https://www.boost.org/doc/libs/latest/libs/libraries.htm#System[System] | 11 | Time utilities, context switching, handling libraries, threads, a smart file system, processes, backtraces, and errors.
