@@ -56,7 +56,7 @@ jobs:
       run: |
         export BOOSTLOOK_BRANCH="${{ github.event.inputs.boostlook_branch || 'master' }}"
         npm ci
-        gulp bundle
+        npx gulp bundle
 
     - name: Bundle
       uses: svenstaro/upload-release-action@2.5.0
