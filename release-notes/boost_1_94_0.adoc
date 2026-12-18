@@ -29,6 +29,22 @@ boost_at:/doc/libs/1_94_0/[Documentation]
 // ** Conform to `std::pointer_traits` requirements (boost_gh:pr[interprocess,32]).
 // ** Fixed `named_condition_any` fails to notify (boost_gh:issue[interprocess,62]).
 
+* boost_phrase:library[Program Options,/libs/program_options/]:
+** Fixed short option matching when only `long_case_insensitive` or only
+   `short_case_insensitive` is enabled (boost_gh:pr[program_options,166]).
+** Fixed an infinite loop when formatting an error message for an option name
+   containing a placeholder such as `%canonical_option%`
+   (boost_gh:pr[program_options,164]).
+** Empty configuration file section headers (`[]`) now throw
+   `invalid_config_file_syntax` instead of causing undefined behavior
+   (boost_gh:pr[program_options,158]).
+** Moved the undocumented `boost::program_options::arg` variable into
+   `boost::program_options::detail` to avoid name clashes
+   (boost_gh:pr[program_options,151]).
+** Added the `BOOST_` prefix to the `<boost/program_options.hpp>` header guard
+   (boost_gh:pr[program_options,89]).
+** Removed the dependency on Boost.StaticAssert (boost_gh:pr[program_options,155]).
+
 == Compilers Tested
 
 // Edit this section as appropriate
