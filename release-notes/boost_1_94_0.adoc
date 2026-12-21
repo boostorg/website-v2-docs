@@ -12,6 +12,10 @@ boost_at:/doc/libs/1_94_0/[Documentation]
 // Boost-specific macros: https://github.com/cppalliance/asciidoctor-boost?tab=readme-ov-file#macros
 // Please keep the list of libraries sorted in lexicographical order.
 
+== General Notes
+
+* The minimum required CMake version has been raised from 3.8 to 3.16.
+
 == New Libraries
 
 // Example:
