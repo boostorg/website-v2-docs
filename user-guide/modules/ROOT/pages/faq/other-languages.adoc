@@ -60,7 +60,21 @@ The documentation explicitly says that because boost:parameter[] functions are f
                  C++ function
 ----
 
-
+. *Are there any tools that might help when using Python with Boost libraries?*
++
+There is a growing ecosystem of Python tools that can make Boost libraries much more approachable to Python developers. Here are some of the most interesting:
++
+[cols="1,3",options="header",stripes=even,frame=none]
+|===
+| Tool | Description
+| https://graph-tool.skewed.de/static/docs/stable/[graph-tool] | A Python graph-analysis package whose underlying data structures and algorithms are implemented in pass:[C++], making extensive use of boost:graph[]. Python users get graph creation, algorithms, community detection and visualization without having to write pass:[C++].
+| https://pybind11.readthedocs.io/en/stable/index.html[pybind11] | A lightweight pass:[C++] library for exposing pass:[C++] functions and classes to Python. It is particularly useful for creating Python wrappers around Boost libraries. For example, you could expose a boost:multiprecision[] calculation as an ordinary Python function.
+| https://cppyy.readthedocs.io/en/latest/[cppyy] | An interesting alternative that generates Python/pass:[C++] bindings at runtime. Particularly attractive for experimentation because Python users can interactively explore pass:[C++] libraries, instantiate templates and call pass:[C++] functions without writing extensive binding code.
+| https://numpy.org/[NumPy] | Numerical arrays, matrices and vectorized operations.
+| https://scipy.org/[SciPy] | Integration, optimization, differential equations and scientific algorithms.
+| https://www.sympy.org/en/index.html[SymPy] | Symbolic mathematics, algebra, calculus and expression manipulation.
+| https://matplotlib.org/[Mattplotlib] | Plotting and visualizing numerical results.
+|===
 
 . *Are there some solid examples of real world applications that have combined C# with the Boost libraries?*
 +
