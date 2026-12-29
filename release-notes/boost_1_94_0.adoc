@@ -33,6 +33,14 @@ boost_at:/doc/libs/1_94_0/[Documentation]
 // ** Conform to `std::pointer_traits` requirements (boost_gh:pr[interprocess,32]).
 // ** Fixed `named_condition_any` fails to notify (boost_gh:issue[interprocess,62]).
 
+* boost_phrase:library[Flyweight,/libs/flyweight/]:
+** boost_at:/doc/libs/1_94_0/libs/flyweight/doc/tutorial/key_value.html#key_extractor[Key extractors] 
+   are now allowed to return a temporary `Key` instead of a `const Key&`.
+   This is useful when the key is not a data member of the stored value but can still be computed from it. 
+   An boost_at:/doc/libs/1_94_0/libs/flyweight/doc/examples.html#example10[example]
+   is provided that leverages this new feature to implement string interning without temporary 
+   ``std::string``s during lookup.
+
 * boost_phrase:library[Program Options,/libs/program_options/]:
 ** Fixed short option matching when only `long_case_insensitive` or only
    `short_case_insensitive` is enabled (boost_gh:pr[program_options,166]).
