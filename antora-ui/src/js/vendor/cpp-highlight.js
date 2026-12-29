@@ -43,6 +43,10 @@ const CppHighlight = (function () {
     'true', 'false', 'nullptr', 'NULL',
   ])
 
+  // Numeric literal, following the C++ pp-number grammar: covers digit separators (1'000),
+  // hex/binary/octal, floats, exponents and any suffix
+  const NUMBER = /\.?\d(?:[eEpP][+-]|'?\w|\.)*/y
+
   function escapeHtml (text) {
     return text
       .replace(/&/g, '&amp;')
@@ -156,6 +160,16 @@ const CppHighlight = (function () {
         }
         i++ // skip closing quote
         result.push(span('string', code.slice(start, i)))
+        continue
+      }
+
+      // Numeric literal, left uncolored. Must come before character literals so that
+      // a digit separator is not read as an opening quote
+      NUMBER.lastIndex = i
+      const number = NUMBER.exec(code)
+      if (number) {
+        result.push(escapeHtml(number[0]))
+        i = NUMBER.lastIndex
         continue
       }
 
