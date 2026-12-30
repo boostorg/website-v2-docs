@@ -57,6 +57,9 @@ boost_at:/doc/libs/1_94_0/[Documentation]
    (boost_gh:pr[program_options,89]).
 ** Removed the dependency on Boost.StaticAssert (boost_gh:pr[program_options,155]).
 
+* boost_phrase:library[QVM,/libs/qvm/]:
+** Mixed scalar operations now promote per `deduce_scalar` (boost_gh:issue[qvm,60]).
+
 == Compilers Tested
 
 // Edit this section as appropriate
