@@ -317,6 +317,8 @@ The sister project to Corosio is <<capy,Capy>> - which provides a supporting fra
 
 *FSM* : Finite State Machine
 
+*FTLC* : https://rysana.com/ftlc[Faster Than Light Compiler] for both C and pass:[C++].
+
 *FUD* : _Fear, Uncertainty, and Doubt_
 
 *FWIW* : _For What It's Worth_
@@ -357,6 +359,9 @@ The sister project to Corosio is <<capy,Capy>> - which provides a supporting fra
 *Grapheme Cluster* : The smallest unit of text that a user _perceives_ as a single character, even though it may actually consist of multiple Unicode code points. This is important to represent languages like Hindi, Thai, Korean, Japanese, and others.
 
 *gRPC* : A high-performance, open-source RPC (Remote Procedure Call) framework developed by Google that uses Protocol Buffers (protobuf) for defining service interfaces and message types. It enables efficient, strongly-typed communication between distributed systems over HTTP/2, supporting features like streaming, authentication, and load balancing. It is a competitor to a point of REST and OpenAPI.
+
+[[gym]]
+*Gym* : In AI a containerized environment for experimentation. Also known as a Reinforcement Learning (RL) environment. This terminology comes from https://openai.com/[OpenAI], where an AI agent interacts with an isolated environment, taking actions, and receiving feedback. For example, https://www.swebench.com/[SWE-bench] uses pre-configured Docker containers to evaluate how well AI agents can fix real-world software bugs. See also <<rl, Reinforcement Learning>>.
 
 [[h]]
 == H
@@ -820,6 +825,12 @@ _This diagram shows the basic process of quantum teleportation, where the unknow
 *RAII* : Resource Acquisition Is Initialization
 
 *Red Teaming* : The process of setting up an adversarial review team to catch errors, weak claims, and omissions from a proposal or presentation.
+
+[[rl]]
+*Reinforcement Learning, RL* : Usually an AI process were results, often called <<rewards,Rewards>>, are fed back to the process to help determine how well a model did, and where improvement is needed. This process is often containerized for security (see <<gym, Gym>>). 
+
+[[rewards]]
+*Rewards* : Sometimes called an _Evaluation Script_, a reward checks  execution time, or verifies outputs, and returns a pass/fail score to tell the AI how well it performed.
 
 *RLHF* : Reinforcement Learning from Human Feedback - a method used to train coding AIs with human reviewers guiding the model's output quality.
 
