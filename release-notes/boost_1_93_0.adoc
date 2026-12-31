@@ -340,6 +340,12 @@ shortest-path and planarity algorithms.
 ** Fixed ``value::to_number``'s incorrect lower bound when converting from double to `std::int64_t`.
 ** Fixed treatment of overaligned types by `monotonic_resource`.
 
+* boost_phrase:library[LEAF,/libs/leaf/]:
+** Handlers following a catch-all handler are now pruned at compile time.
+** Fixed `error_monitor::check()` returning a non-zero `error_id` when no error was detected.
+** Fixed missing dynamic allocator slot deactivation in `try_capture_all` (boost_gh:pr[leaf,90]).
+** Various fixes for `void`-returning functions, `noexcept` correctness and `leaf::result<>` move-on-self.
+
 * boost_phrase:library[LexicalCast,/libs/lexical_cast/]
 ** Fixed customized array streaming (boost_gh:issue[lexical_cast,101]).
 ** `BASE_DIRS` is now used to properly install modules. Many thanks to https://github.com/ClausKlein[Claus Klein] for the PR (boost_gh:pr[lexical_cast,103]).
